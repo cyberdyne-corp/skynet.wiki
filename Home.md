@@ -4,7 +4,7 @@ The skynet project is a set of tools to manage web applications that offers:
 
 * elastic scaling of a web application (down-scale, up-scale, respawn)
 * monitoring of the compute resources, web applications and self-monitoring
-* notifications
+* notifications when anomalies are detected in a service or for each component of the system.
 
 # Conception
 
