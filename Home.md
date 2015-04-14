@@ -29,7 +29,7 @@ The *metrics* component is responsible of the following:
 
 * Retrieve metrics from the compute, service registry, load balancer and central processing unit components.
 
-> Note: the relation between the *metrics* component and every other component is currently stated as bilateral because it has not yet be determined if it should use a push or a pull strategy. 
+> Note: the relations between the *metrics* component and every other component is currently stated as bilateral because it has not yet be determined if it should use a push or a pull strategy. 
 
 ## Load balancer
 
