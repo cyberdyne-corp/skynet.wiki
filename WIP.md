@@ -14,7 +14,7 @@ The *compute* component is powered by **Docker** and **Registrator**. **Docker**
 
 ## Load balancer
 
-The *load balancer* component uses **HAProxy**.
+The *load balancer* component uses **HAProxy** to serve the web applications hosted in the Docker engine.
 
 ## Service registry
 
@@ -22,7 +22,7 @@ The *service registry* component uses **Consul** which provides a DNS service in
 
 ## Metrics
 
-The *metrics* component is powered by **Prometheus** which offers a poll based monitoring system. It uses *exporter* to scrap metrics from **Consul** and **HAProxy**.
+The *metrics* component is powered by **Prometheus** which offers a poll based monitoring system. It uses *exporter* processes to scrap metrics from **Consul** and **HAProxy**.
 
 ## Central processing unit
 
