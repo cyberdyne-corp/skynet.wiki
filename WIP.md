@@ -2,7 +2,9 @@
 
 Current **POC** status:
 
-![Schema](https://www.lucidchart.com/publicSegments/view/552ea87c-7368-425c-95c1-59d50a00ce46/image.png)
+![Schema](https://www.lucidchart.com/publicSegments/view/55309bab-a068-4926-81ce-50440a009639/image.png)
+
+Full-size schema available here: http://goo.gl/UBFueq
 
 # Components
 
