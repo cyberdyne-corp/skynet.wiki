@@ -29,4 +29,4 @@ The *metrics* component is powered by **Prometheus** which offers a poll based m
 The *central processing unit* component is composed of:
 
 * the *central-core* sub-component which is in charge of managing balancing/scaling rules. It uses an adapter to poll metrics from **Prometheus**.
-* the *controller* sub-component which is in charge of updating the compute resources. It uses an adapter to manage **Docker** resources.
+* the *genisys* sub-component which is in charge of updating the compute resources. It uses an adapter to manage **Docker** resources.
