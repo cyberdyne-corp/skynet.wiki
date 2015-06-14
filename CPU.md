@@ -76,13 +76,13 @@ Parameters:
 * datacenter (string value): Defines a specific datacenter in which the scale action will be triggered for the service.
 If this parameter is not specified, genisys must be able to determine in which datacenter(s) the scale order will be triggered.
 
-### datacenter management
+### compute management
 
-* /datacenter/register
+* /compute/register
 
 This endpoint allows genisys to register a datacenter.
 
-* /datacenter/\<datacenter_name\>/deregister
+* /compute/\<datacenter_name\>/deregister
 
 This endpoint allows genisys to deregister a specific datacenter.
 
