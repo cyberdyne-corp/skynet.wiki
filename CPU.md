@@ -82,7 +82,7 @@ If this parameter is not specified, genisys must be able to determine in which d
 
 This endpoint allows genisys to register a datacenter.
 
-* /compute/\<datacenter_name\>/deregister
+* /compute/\<compute_name\>/deregister
 
 This endpoint allows genisys to deregister a specific datacenter.
 
@@ -91,7 +91,7 @@ This endpoint allows genisys to deregister a specific datacenter.
 
 This component is able to take the following decisions: 
 
-* Find the most suited datacenter to scale a service
+* Find the most suited compute to scale a service
 
 ## Actions
 
