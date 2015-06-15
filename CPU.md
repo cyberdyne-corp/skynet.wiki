@@ -46,7 +46,17 @@ The component could expose a HTTP API to manage genisys resources.
 
 This component is in charge of managing the compute resources.
 
-### 2.2 Adapters
+### 2.2 Services
+
+It should retrieves service definitions from the service registry.
+
+### 2.3 Scaling compute resources
+
+This component should receive scaling requests with a specified number of resources  required for the service. 
+ 
+This request can optionally specify a compute resource where the service should be scaled.  If the compute resource is not specified, the component must be able to determine where the service will be scaled (either in one or multiple compute resources).
+
+### 2.4 Adapters
 
 It uses adapters to communicate with the compute resources component (providers such as Docker, AWS, VMWare Vsphere...).
 
@@ -57,10 +67,3 @@ For now, only the following adapters exists for each compute:
 Each connector is in charge of defining a service compute resource associated to the provider, such as container image for Docker, VM template for VMWare...
 
 The component exposes a HTTP API to manage the adapters. 
-
-### 2.3 Scaling compute resources
-
-This component should receive scaling requests with a specified number of resources  required for the service. 
- 
-This request can optionally specify a compute resource where the service should be scaled.  If the compute resource is not specified, the component must be able to determine where the service will be scaled (either in one or multiple compute resources).
-
