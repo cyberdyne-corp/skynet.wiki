@@ -2,97 +2,65 @@
 
 ## 1. central-core
 
-This component must poll values from the metrics components and the service registry.
+### 1.1 Goals
 
-It retrieves node and service definitions from the service registry and check if the user-defined rules are triggered.
+This component is polling data from the metrics component. It must be able to trigger scaling actions when user defined conditions ("rules") are met.
 
-A rule is a set of one or more metrics conditions (such as service frontend requests / sec > 30000) and a specific action (such as upscale with 5 more nodes).
+Must expose an UI for the user to create the rules.
 
-This component is able to take the following decisions:
+### 1.2 Scaling rules
 
-* Upscale a service
-* Downscale a service
+A scaling rule is a set of one or more metrics conditions, such as:
 
-In order to take these decisions, it must gather the following metrics:
+* http requests / sec > 30000 on the frontend service 
+* http session rate on the frontend service 
 
-* Number of nodes associated to the service
-* Requests/sec on the service frontend
-* (Average response time of request against the service)
+### 1.3 Services
 
-Upon starting, this component needs to register against the following hosts:
+It should retrieves service definitions from the service registry.
 
-* a service registry component (such as Consul) to be able to list the running services
-* a metric component (such as Prometheus), to be able to query metrics for a specific service
+### 1.4 Triggering actions & notifications
 
-If these components cannot be reach (timeout), the application must fail to start.
+When a rule condition is met, the component must either *send a notification* or *trigger a scaling action* or both.
 
-Optionally, this component can register genisys hosts to list the available datacenters for rules creations.
+### 1.5 Adapters
+
+It uses adapters to communicate with others services. 
+
+For now, only the following adapters exists for each components:
+
+* metrics: Prometheus adapter
+
+A Consul adapter for to communicate with the service registry should be added.
+
+### 1.6 Genisys resources
+
+It must be able to register genisys components either at startup or at runtime.
 If no genisys components are available, the central-core component will not be able to send any action (read-only mode).
-More genisys components can be registered at runtime using the /genisys endpoint.
 
-## Genisys components management
+The component could expose a HTTP API to manage genisys resources.
 
-Endpoints exposed to manage associated genisys components:
+## 2. Genisys
 
-* /genisys/register
-* /genisys/\<genisys_id\>/deregister
+### 2.1 Goals
 
-## Decisions
+This component is in charge of managing the compute resources.
 
-This component is able to take the following decisions: 
+### 2.2 Adapters
 
-* Scale a service depending on metrics
+It uses adapters to communicate with the compute resources component (providers such as Docker, AWS, VMWare Vsphere...).
 
-## 2. genisys
+For now, only the following adapters exists for each compute:
 
-This component exposes multiple endpoints.
+* genisys connector for Docker
 
-### vocabulary
+Each connector is in charge of defining a service compute resource associated to the provider, such as container image for Docker, VM template for VMWare...
 
-* service
+The component exposes a HTTP API to manage the adapters. 
 
-A service is defined by a hostname and a port.
+### 2.3 Scaling compute resources
 
-* datacenter
+This component should receive scaling requests with a specified number of resources  required for the service. 
+ 
+This request can optionally specify a compute resource where the service should be scaled.  If the compute resource is not specified, the component must be able to determine where the service will be scaled (either in one or multiple compute resources).
 
-A datacenter must be associated to a compute backend (Docker, AWS, Openstack, Google cloud platform...).
-
-### service management
-
-* /service/\<service_name\>/scale
-
-This endpoint allows genisys to scale (up/down) a specific service. It expects a POST request with the following data:
-
-```
-{
-	"scale": scale_value,
-	"datacenter": "",
-}
-```
-
-Parameters:
-
-* scale_value (numeric value): The service should be up-scaled if scale_value > 0 and down-scaled if scale_value < 0.
-* datacenter (string value): Defines a specific datacenter in which the scale action will be triggered for the service.
-If this parameter is not specified, genisys must be able to determine in which datacenter(s) the scale order will be triggered.
-
-### compute management
-
-* /compute/register
-
-This endpoint allows genisys to register a datacenter.
-
-* /compute/\<compute_name\>/deregister
-
-This endpoint allows genisys to deregister a specific datacenter.
-
-
-## Decisions
-
-This component is able to take the following decisions: 
-
-* Find the most suited compute to scale a service
-
-## Actions
-
-* Scale (up/down) a service
