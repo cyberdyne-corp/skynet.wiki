@@ -38,7 +38,7 @@ Once the old service is deregistered from Consul, the load balancer configuratio
 
 Available examples:
 
-* Using HAProxy as the load balancer: https://github.com/cyberdyne-corp/skynet/tree/no-registrator
+* Using HAProxy as the load balancer: https://github.com/cyberdyne-corp/skynet/tree/poc-no-registrator
 
 ![poc-bluegreen-haproxy-noregistrator][poc-bg-haproxy-noregistrator]
 
