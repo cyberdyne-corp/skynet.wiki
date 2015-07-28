@@ -60,7 +60,7 @@ This request can optionally specify a compute resource where the service should 
 
 It uses adapters to communicate with the compute resources component (providers such as Docker, AWS, VMWare Vsphere...).
 
-For now, only the following adapters exists for each compute:
+For now, only the following adapters exists:
 
 * genisys connector for Docker
 
