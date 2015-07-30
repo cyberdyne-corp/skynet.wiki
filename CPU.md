@@ -31,7 +31,7 @@ For now, only the following adapters exists for each components:
 
 * metrics: Prometheus adapter
 
-A Consul adapter for to communicate with the service registry should be added.
+A Consul adapter to communicate with the service registry should be added.
 
 ### 1.6 Genisys resources
 
